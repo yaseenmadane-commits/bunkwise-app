@@ -39,6 +39,9 @@ export const DEFAULT_MONETIZE_CONFIG: MonetizeConfig = {
   affiliateEnabled: true,
   upiHandle: '',
   proPdfWatermark: false,
+  adMode: 'sponsor',
+  adsenseClientId: '',
+  adsenseSlotId: '',
 };
 
 export function createEmptyState(): AppState {

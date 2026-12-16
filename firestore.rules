@@ -108,6 +108,7 @@ service cloud.firestore {
         && data.keys().hasOnly([
           'showSponsoredBanner', 'sponsorTitle', 'sponsorCta', 'sponsorUrl',
           'sponsorTag', 'affiliateEnabled', 'upiHandle', 'proPdfWatermark',
+          'adMode', 'adsenseClientId', 'adsenseSlotId',
           'updatedBy', 'updatedAt'
         ])
         && data.showSponsoredBanner is bool
@@ -118,6 +119,9 @@ service cloud.firestore {
         && data.affiliateEnabled is bool
         && data.upiHandle is string && data.upiHandle.size() <= 120
         && data.proPdfWatermark is bool
+        && (!('adMode' in data) || (data.adMode is string && data.adMode in ['sponsor', 'adsense', 'both', 'off']))
+        && (!('adsenseClientId' in data) || (data.adsenseClientId is string && data.adsenseClientId.size() <= 40 && (data.adsenseClientId == '' || data.adsenseClientId.matches('^ca-pub-[0-9]{10,24}$'))))
+        && (!('adsenseSlotId' in data) || (data.adsenseSlotId is string && data.adsenseSlotId.size() <= 32 && data.adsenseSlotId.matches('^[0-9]{0,24}$')))
         && data.updatedBy is string && data.updatedBy.size() >= 1 && data.updatedBy.size() <= 128
         && data.updatedBy == request.auth.uid
         && data.updatedAt is timestamp;
@@ -201,6 +205,7 @@ service cloud.firestore {
         && incoming().diff(existing()).affectedKeys().hasOnly([
           'showSponsoredBanner', 'sponsorTitle', 'sponsorCta', 'sponsorUrl',
           'sponsorTag', 'affiliateEnabled', 'upiHandle', 'proPdfWatermark',
+          'adMode', 'adsenseClientId', 'adsenseSlotId',
           'updatedBy', 'updatedAt'
         ]);
       allow delete: if false;

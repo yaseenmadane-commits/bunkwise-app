@@ -160,6 +160,21 @@
           "type": "boolean",
           "description": "Optional PDF watermark flag"
         },
+        "adMode": {
+          "type": "string",
+          "description": "Ad mode: sponsor, adsense, both, or off",
+          "enum": ["sponsor", "adsense", "both", "off"]
+        },
+        "adsenseClientId": {
+          "type": "string",
+          "description": "Google AdSense publisher ID (ca-pub-...)",
+          "maxLength": 40
+        },
+        "adsenseSlotId": {
+          "type": "string",
+          "description": "Optional AdSense display unit slot ID",
+          "maxLength": 32
+        },
         "updatedBy": {
           "type": "string",
           "description": "Admin UID who updated settings",

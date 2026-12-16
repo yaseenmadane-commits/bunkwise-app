@@ -57,6 +57,8 @@ import {
 import { SyncBaselineModal } from './components/SyncBaselineModal';
 import { ShareModal } from './components/ShareModal';
 import { SettingsModal } from './components/SettingsModal';
+import { LegalDocsModal, LegalDocTab } from './components/LegalDocsModal';
+import { resolveEffectiveAdConfig } from './components/AdBanner';
 import { OfflineIndicator } from './components/PWAInstallBanner';
 import {
   auth,
@@ -194,8 +196,51 @@ export default function App() {
   const [baselineTarget, setBaselineTarget] = useState<CourseStats | null>(null);
   const [isShareOpen, setIsShareOpen] = useState(false);
   const [isSettingsOpen, setIsSettingsOpen] = useState(false);
+  const [legalDocTab, setLegalDocTab] = useState<LegalDocTab | null>(() => {
+    const p = window.location.pathname.toLowerCase();
+    if (p === '/privacy' || p === '/privacy-policy') return 'privacy';
+    if (p === '/terms' || p === '/terms-of-use') return 'terms';
+    if (p === '/about') return 'about';
+    if (p === '/contact') return 'contact';
+    return null;
+  });
 
   const isOwner = useMemo(() => isOwnerUser(user), [user]);
+  const effectiveAdConfig = useMemo(
+    () => resolveEffectiveAdConfig(state.monetize),
+    [state.monetize]
+  );
+
+  // Dynamically load Google AdSense script + meta tag when a valid ca-pub ID is configured
+  useEffect(() => {
+    const clientId = effectiveAdConfig.clientId;
+    if (!clientId || effectiveAdConfig.adMode === 'off') return;
+
+    let meta = document.querySelector(
+      'meta[name="google-adsense-account"]'
+    ) as HTMLMetaElement | null;
+    if (!meta) {
+      meta = document.createElement('meta');
+      meta.name = 'google-adsense-account';
+      document.head.appendChild(meta);
+    }
+    meta.content = clientId;
+
+    const existingScript = document.querySelector(
+      'script[data-bunkwise-adsense="true"]'
+    ) as HTMLScriptElement | null;
+    const expectedSrc = `https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${encodeURIComponent(clientId)}`;
+    if (!existingScript) {
+      const script = document.createElement('script');
+      script.async = true;
+      script.crossOrigin = 'anonymous';
+      script.dataset.bunkwiseAdsense = 'true';
+      script.src = expectedSrc;
+      document.head.appendChild(script);
+    } else if (existingScript.src !== expectedSrc) {
+      existingScript.src = expectedSrc;
+    }
+  }, [effectiveAdConfig.clientId, effectiveAdConfig.adMode]);
 
   useEffect(() => {
     try {
@@ -1254,6 +1299,41 @@ export default function App() {
               }}
             />
           )}
+
+          {/* Public Footer (Required for AdSense & user transparency) */}
+          <footer className="mt-10 pt-5 border-t border-slate-200/80 dark:border-slate-800/80 flex flex-wrap items-center justify-between gap-3 text-xs text-slate-500 dark:text-slate-400">
+            <span>BunkWise · 85% Smart Attendance Tracker</span>
+            <div className="flex flex-wrap items-center gap-4">
+              <button
+                type="button"
+                onClick={() => setLegalDocTab('about')}
+                className="hover:text-slate-800 dark:hover:text-slate-200 transition-colors"
+              >
+                About
+              </button>
+              <button
+                type="button"
+                onClick={() => setLegalDocTab('privacy')}
+                className="hover:text-slate-800 dark:hover:text-slate-200 transition-colors"
+              >
+                Privacy Policy
+              </button>
+              <button
+                type="button"
+                onClick={() => setLegalDocTab('terms')}
+                className="hover:text-slate-800 dark:hover:text-slate-200 transition-colors"
+              >
+                Terms
+              </button>
+              <button
+                type="button"
+                onClick={() => setLegalDocTab('contact')}
+                className="hover:text-slate-800 dark:hover:text-slate-200 transition-colors"
+              >
+                Contact
+              </button>
+            </div>
+          </footer>
         </main>
       </div>
 
@@ -1369,6 +1449,21 @@ export default function App() {
         isSigningIn={isSigningIn}
         onSignInGoogle={handleSignInGoogle}
         onSignOutGoogle={handleSignOutGoogle}
+      />
+
+      <LegalDocsModal
+        activeDoc={legalDocTab}
+        onSelectDoc={(tab) => setLegalDocTab(tab)}
+        onClose={() => {
+          setLegalDocTab(null);
+          if (
+            ['/privacy', '/privacy-policy', '/terms', '/terms-of-use', '/about', '/contact'].includes(
+              window.location.pathname.toLowerCase()
+            )
+          ) {
+            window.history.replaceState({}, '', '/');
+          }
+        }}
       />
 
       <OfflineIndicator />

@@ -82,6 +82,8 @@ export interface SemesterConfig {
   workingDays: number[]; // e.g., [1, 2, 3, 4, 5] or [1, 2, 3, 4, 5, 6]
 }
 
+export type AdDisplayMode = 'sponsor' | 'adsense' | 'both' | 'off';
+
 export interface MonetizeConfig {
   showSponsoredBanner: boolean;
   sponsorTitle: string;
@@ -91,6 +93,9 @@ export interface MonetizeConfig {
   affiliateEnabled: boolean;
   upiHandle: string;
   proPdfWatermark: boolean;
+  adMode?: AdDisplayMode;
+  adsenseClientId?: string;
+  adsenseSlotId?: string;
 }
 
 export interface AppState {

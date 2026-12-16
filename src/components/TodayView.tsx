@@ -29,6 +29,7 @@ import {
   EffectiveClassInstance,
   SemesterSummary,
 } from '../types/attendance';
+import { AdBanner, resolveEffectiveAdConfig } from './AdBanner';
 import {
   addDaysToStr,
   DAY_FULL_NAMES,
@@ -100,6 +101,14 @@ export const TodayView: React.FC<TodayViewProps> = ({
   );
 
   const monetize = state.monetize || DEFAULT_MONETIZE_CONFIG;
+  const effectiveAds = resolveEffectiveAdConfig(monetize);
+  const showSponsorStrip =
+    (effectiveAds.adMode === 'sponsor' || effectiveAds.adMode === 'both') &&
+    monetize.showSponsoredBanner &&
+    Boolean(monetize.sponsorUrl || isOwner);
+  const showAdSenseSlot =
+    (effectiveAds.adMode === 'adsense' || effectiveAds.adMode === 'both') &&
+    Boolean(effectiveAds.clientId && effectiveAds.slotId);
   const selectedDateObj = parseLocalDate(selectedDate);
   const dayFullName = DAY_FULL_NAMES[selectedDateObj.getDay()];
 
@@ -184,7 +193,7 @@ export const TodayView: React.FC<TodayViewProps> = ({
   if (state.courses.length === 0) {
     return (
       <div className="space-y-5">
-        {monetize.showSponsoredBanner && (monetize.sponsorUrl || isOwner) && (
+        {showSponsorStrip && (
           <div className="rounded-2xl border border-slate-200 dark:border-slate-800/90 bg-white dark:bg-[#131826] px-4 py-2.5 flex items-center justify-between gap-3">
             <div className="flex items-center gap-3 min-w-0">
               <span className="px-2 py-0.5 rounded-md bg-amber-500/15 border border-amber-500/30 text-[10px] font-bold tracking-wider text-amber-600 dark:text-amber-300 uppercase shrink-0">
@@ -214,6 +223,10 @@ export const TodayView: React.FC<TodayViewProps> = ({
               </button>
             )}
           </div>
+        )}
+
+        {showAdSenseSlot && (
+          <AdBanner clientId={effectiveAds.clientId} slotId={effectiveAds.slotId} />
         )}
 
         <div className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#131826] p-8 md:p-12 text-center max-w-2xl mx-auto">
@@ -259,8 +272,8 @@ export const TodayView: React.FC<TodayViewProps> = ({
 
   return (
     <div className="space-y-5">
-      {/* 1. Sponsored Promo Strip */}
-      {monetize.showSponsoredBanner && (monetize.sponsorUrl || isOwner) && (
+      {/* 1. Sponsored Promo / AdSense Strip */}
+      {showSponsorStrip && (
         <div className="rounded-2xl border border-slate-200 dark:border-slate-800/90 bg-white dark:bg-[#131826]/95 px-4 py-2.5 flex items-center justify-between gap-3">
           <div className="flex items-center gap-3 min-w-0">
             <span className="px-2 py-0.5 rounded-md bg-amber-500/15 border border-amber-500/30 text-[10px] font-bold tracking-wider text-amber-600 dark:text-amber-300 uppercase shrink-0">
@@ -290,6 +303,10 @@ export const TodayView: React.FC<TodayViewProps> = ({
             </button>
           )}
         </div>
+      )}
+
+      {showAdSenseSlot && (
+        <AdBanner clientId={effectiveAds.clientId} slotId={effectiveAds.slotId} />
       )}
 
       {/* 2. Attendance Command Center */}

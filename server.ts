@@ -28,6 +28,23 @@ async function startServer() {
     res.json({ ok: true });
   });
 
+  app.get('/ads.txt', (_req, res) => {
+    const raw = String(
+      process.env.ADSENSE_PUBLISHER_ID ||
+        process.env.VITE_ADSENSE_CLIENT_ID ||
+        ''
+    ).trim();
+    const pubMatch = raw.match(/(?:ca-)?(pub-\d{10,24})/);
+    if (!pubMatch) {
+      res.status(404).type('text/plain').send('ads.txt not configured.');
+      return;
+    }
+    res
+      .status(200)
+      .type('text/plain')
+      .send(`google.com, ${pubMatch[1]}, DIRECT, f08c47fec0942fa0\n`);
+  });
+
   app.post('/api/parse-timetable', async (req, res) => {
     try {
       const result = await parseTimetableImage(

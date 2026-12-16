@@ -334,12 +334,35 @@ export async function loadGlobalMonetizeConfig(): Promise<MonetizeConfig | null>
           : DEFAULT_MONETIZE_CONFIG.affiliateEnabled,
       upiHandle: typeof raw.upiHandle === 'string' ? raw.upiHandle : '',
       proPdfWatermark: Boolean(raw.proPdfWatermark),
+      adMode:
+        raw.adMode === 'sponsor' ||
+        raw.adMode === 'adsense' ||
+        raw.adMode === 'both' ||
+        raw.adMode === 'off'
+          ? raw.adMode
+          : DEFAULT_MONETIZE_CONFIG.adMode,
+      adsenseClientId:
+        typeof raw.adsenseClientId === 'string' ? raw.adsenseClientId : '',
+      adsenseSlotId:
+        typeof raw.adsenseSlotId === 'string' ? raw.adsenseSlotId : '',
     };
   } catch (error) {
     // Public read may fail silently before rules settle or offline; ignore non-fatal startup read
     console.warn('Could not fetch global sponsor banner config:', error);
     return null;
   }
+}
+
+function sanitizeAdSenseClientId(val: unknown): string {
+  const s = clampString(val, 40);
+  if (!s) return '';
+  const normalized = s.startsWith('ca-pub-') ? s : s.startsWith('pub-') ? `ca-${s}` : s;
+  return /^ca-pub-\d{10,24}$/.test(normalized) ? normalized : '';
+}
+
+function sanitizeAdSenseSlotId(val: unknown): string {
+  const s = clampString(val, 32).replace(/\D/g, '');
+  return /^\d{1,24}$/.test(s) ? s : '';
 }
 
 export async function saveGlobalMonetizeConfig(
@@ -349,6 +372,14 @@ export async function saveGlobalMonetizeConfig(
   if (!isOwnerUser(user)) return;
   const path = 'appConfig/monetize';
   const ref = doc(db, 'appConfig', 'monetize');
+  const adMode =
+    monetize.adMode === 'sponsor' ||
+    monetize.adMode === 'adsense' ||
+    monetize.adMode === 'both' ||
+    monetize.adMode === 'off'
+      ? monetize.adMode
+      : 'sponsor';
+
   const payload = {
     showSponsoredBanner: Boolean(monetize.showSponsoredBanner),
     sponsorTitle: clampString(monetize.sponsorTitle, 160),
@@ -358,6 +389,9 @@ export async function saveGlobalMonetizeConfig(
     affiliateEnabled: Boolean(monetize.affiliateEnabled),
     upiHandle: clampString(monetize.upiHandle, 120),
     proPdfWatermark: Boolean(monetize.proPdfWatermark),
+    adMode,
+    adsenseClientId: sanitizeAdSenseClientId(monetize.adsenseClientId),
+    adsenseSlotId: sanitizeAdSenseSlotId(monetize.adsenseSlotId),
     updatedBy: user.uid,
     updatedAt: serverTimestamp(),
   };
