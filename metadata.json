@@ -1,0 +1,10 @@
+{
+  "name": "SkipSafe",
+  "description": "Smart semester attendance tracker and AI timetable scanner for engineering students. Track percentages, manage bunk budgets, and handle rescheduled or cancelled classes.",
+  "requestFramePermissions": [
+    "camera"
+  ],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

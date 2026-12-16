@@ -1,0 +1,202 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Authenticated student profile stored privately under their user ID.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "description": "Firebase Auth UID",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "displayName": {
+          "type": "string",
+          "description": "Student display name",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "description": "Verified Google account email",
+          "minLength": 3,
+          "maxLength": 200
+        },
+        "photoURL": {
+          "type": "string",
+          "description": "Optional avatar URL",
+          "maxLength": 500
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server last-update timestamp"
+        }
+      },
+      "required": [
+        "uid",
+        "displayName",
+        "email",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "UserSemester": {
+      "title": "UserSemester",
+      "description": "Student's persisted 85% mandatory per-course attendance workspace.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "description": "Owner UID matching parent user document",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "config": {
+          "type": "object",
+          "description": "Semester dates, name, working days, and 85% target"
+        },
+        "courses": {
+          "type": "array",
+          "description": "Bounded list of up to 40 enrolled courses"
+        },
+        "slots": {
+          "type": "array",
+          "description": "Bounded list of up to 150 weekly recurring timetable slots"
+        },
+        "overrides": {
+          "type": "array",
+          "description": "Bounded list of up to 500 attendance overrides (bunk, OD, cancel, reschedule)"
+        },
+        "extraClasses": {
+          "type": "array",
+          "description": "Bounded list of up to 150 rescheduled or extra sessions"
+        },
+        "holidays": {
+          "type": "array",
+          "description": "Bounded list of up to 100 holidays, exams, and fests"
+        },
+        "specialWorkingDays": {
+          "type": "array",
+          "description": "Bounded list of up to 80 extra working days or timetable swaps"
+        },
+        "isDemo": {
+          "type": "boolean",
+          "description": "Whether workspace currently holds demo sample data"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server update timestamp"
+        }
+      },
+      "required": [
+        "ownerId",
+        "config",
+        "courses",
+        "slots",
+        "overrides",
+        "extraClasses",
+        "holidays",
+        "specialWorkingDays",
+        "isDemo",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "MonetizeSettings": {
+      "title": "MonetizeSettings",
+      "description": "Owner-only sponsored banner configuration synced to public dashboard banner without exposing admin UI to friends.",
+      "type": "object",
+      "properties": {
+        "showSponsoredBanner": {
+          "type": "boolean",
+          "description": "Controls visibility of top sponsored banner"
+        },
+        "sponsorTitle": {
+          "type": "string",
+          "description": "Banner headline",
+          "maxLength": 160
+        },
+        "sponsorCta": {
+          "type": "string",
+          "description": "CTA button label",
+          "maxLength": 40
+        },
+        "sponsorUrl": {
+          "type": "string",
+          "description": "Destination URL",
+          "maxLength": 400
+        },
+        "sponsorTag": {
+          "type": "string",
+          "description": "Badge tag e.g. SPONSORED",
+          "maxLength": 32
+        },
+        "affiliateEnabled": {
+          "type": "boolean",
+          "description": "Whether affiliate placement is active"
+        },
+        "upiHandle": {
+          "type": "string",
+          "description": "Optional UPI handle",
+          "maxLength": 120
+        },
+        "proPdfWatermark": {
+          "type": "boolean",
+          "description": "Optional PDF watermark flag"
+        },
+        "updatedBy": {
+          "type": "string",
+          "description": "Admin UID who updated settings",
+          "maxLength": 128
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server update timestamp"
+        }
+      },
+      "required": [
+        "showSponsoredBanner",
+        "sponsorTitle",
+        "sponsorCta",
+        "sponsorUrl",
+        "sponsorTag",
+        "affiliateEnabled",
+        "upiHandle",
+        "proPdfWatermark",
+        "updatedBy",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Private user profile document keyed by Firebase Auth UID."
+    },
+    "/users/{userId}/semesters/{semesterId}": {
+      "schema": { "$ref": "#/entities/UserSemester" },
+      "description": "User's persisted semester timetable, courses, holidays, and attendance overrides."
+    },
+    "/appConfig/{configId}": {
+      "schema": { "$ref": "#/entities/MonetizeSettings" },
+      "description": "App-wide sponsor banner settings (admin-write only; read-only for monetize doc)."
+    }
+  }
+}

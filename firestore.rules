@@ -1,0 +1,209 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Global Safety Net (Default Deny)
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // Core Helpers (Phase 3 Primitives)
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerifiedUser() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    function isAdmin() {
+      return isVerifiedUser() && (
+        request.auth.token.email == 'yaseenmadane@gmail.com' ||
+        exists(/databases/$(database)/documents/admins/$(request.auth.uid))
+      );
+    }
+
+    // Validation Blueprint: UserProfile
+    function isValidUserProfile(data) {
+      return data.keys().hasAll(['uid', 'displayName', 'email', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly(['uid', 'displayName', 'email', 'photoURL', 'createdAt', 'updatedAt'])
+        && data.uid is string && data.uid.size() >= 1 && data.uid.size() <= 128 && data.uid == request.auth.uid
+        && data.uid.matches('^[a-zA-Z0-9_\\-]+$')
+        && data.displayName is string && data.displayName.size() >= 1 && data.displayName.size() <= 120
+        && data.email is string && data.email.size() >= 3 && data.email.size() <= 200
+        && (!('photoURL' in data) || (data.photoURL is string && data.photoURL.size() <= 500))
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    // Validation Blueprint: SemesterConfig map
+    function isValidSemesterConfig(cfg) {
+      return cfg is map
+        && cfg.keys().hasAll(['name', 'startDate', 'endDate', 'targetPercentage', 'workingDays'])
+        && cfg.keys().hasOnly(['name', 'startDate', 'endDate', 'targetPercentage', 'workingDays'])
+        && cfg.name is string && cfg.name.size() >= 1 && cfg.name.size() <= 120
+        && cfg.startDate is string && cfg.startDate.size() == 10 && cfg.startDate.matches('^\\d{4}-\\d{2}-\\d{2}$')
+        && cfg.endDate is string && cfg.endDate.size() == 10 && cfg.endDate.matches('^\\d{4}-\\d{2}-\\d{2}$')
+        && cfg.targetPercentage is number && cfg.targetPercentage == 85
+        && cfg.workingDays is list && cfg.workingDays.size() >= 1 && cfg.workingDays.size() <= 7
+        && cfg.workingDays[0] is int;
+    }
+
+    // Validation Blueprint: UserSemester (with Total Array Guarding)
+    function isValidUserSemester(data, userId) {
+      return data.keys().hasAll([
+          'ownerId', 'config', 'courses', 'slots', 'overrides',
+          'extraClasses', 'holidays', 'specialWorkingDays', 'isDemo',
+          'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'ownerId', 'config', 'courses', 'slots', 'overrides',
+          'extraClasses', 'holidays', 'specialWorkingDays', 'isDemo',
+          'createdAt', 'updatedAt'
+        ])
+        && data.ownerId is string && data.ownerId.size() >= 1 && data.ownerId.size() <= 128
+        && data.ownerId.matches('^[a-zA-Z0-9_\\-]+$')
+        && data.ownerId == request.auth.uid && data.ownerId == userId
+        && isValidSemesterConfig(data.config)
+        && data.courses is list && data.courses.size() <= 40
+        && (data.courses.size() == 0 || (data.courses[0] is map && data.courses[0].id is string && data.courses[0].id.size() <= 128))
+        && data.slots is list && data.slots.size() <= 150
+        && (data.slots.size() == 0 || (data.slots[0] is map && data.slots[0].id is string && data.slots[0].id.size() <= 128))
+        && data.overrides is list && data.overrides.size() <= 500
+        && (data.overrides.size() == 0 || (data.overrides[0] is map && data.overrides[0].id is string && data.overrides[0].id.size() <= 128))
+        && data.extraClasses is list && data.extraClasses.size() <= 150
+        && (data.extraClasses.size() == 0 || (data.extraClasses[0] is map && data.extraClasses[0].id is string && data.extraClasses[0].id.size() <= 128))
+        && data.holidays is list && data.holidays.size() <= 100
+        && (data.holidays.size() == 0 || (data.holidays[0] is map && data.holidays[0].id is string && data.holidays[0].id.size() <= 128))
+        && data.specialWorkingDays is list && data.specialWorkingDays.size() <= 80
+        && (data.specialWorkingDays.size() == 0 || (data.specialWorkingDays[0] is map && data.specialWorkingDays[0].id is string && data.specialWorkingDays[0].id.size() <= 128))
+        && data.isDemo is bool
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    // Validation Blueprint: MonetizeSettings
+    function isValidMonetizeSettings(data) {
+      return data.keys().hasAll([
+          'showSponsoredBanner', 'sponsorTitle', 'sponsorCta', 'sponsorUrl',
+          'sponsorTag', 'affiliateEnabled', 'upiHandle', 'proPdfWatermark',
+          'updatedBy', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'showSponsoredBanner', 'sponsorTitle', 'sponsorCta', 'sponsorUrl',
+          'sponsorTag', 'affiliateEnabled', 'upiHandle', 'proPdfWatermark',
+          'updatedBy', 'updatedAt'
+        ])
+        && data.showSponsoredBanner is bool
+        && data.sponsorTitle is string && data.sponsorTitle.size() <= 160
+        && data.sponsorCta is string && data.sponsorCta.size() <= 40
+        && data.sponsorUrl is string && data.sponsorUrl.size() <= 400
+        && data.sponsorTag is string && data.sponsorTag.size() <= 32
+        && data.affiliateEnabled is bool
+        && data.upiHandle is string && data.upiHandle.size() <= 120
+        && data.proPdfWatermark is bool
+        && data.updatedBy is string && data.updatedBy.size() >= 1 && data.updatedBy.size() <= 128
+        && data.updatedBy == request.auth.uid
+        && data.updatedAt is timestamp;
+    }
+
+    // Admin registry (read-only for self-check, client writes forbidden)
+    match /admins/{adminId} {
+      allow get: if isValidId(adminId) && isOwner(adminId);
+      allow list: if false;
+      allow write: if false;
+    }
+
+    // Private User Profiles (PII Isolated)
+    match /users/{userId} {
+      allow get: if isValidId(userId) && (isOwner(userId) || isAdmin());
+      allow list: if false;
+      allow create: if isVerifiedUser()
+        && isValidId(userId)
+        && isOwner(userId)
+        && isValidUserProfile(incoming())
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+      allow update: if isVerifiedUser()
+        && isValidId(userId)
+        && isOwner(userId)
+        && isValidUserProfile(incoming())
+        && incoming().uid == existing().uid
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly(['displayName', 'email', 'photoURL', 'updatedAt']);
+      allow delete: if false;
+
+      // User Semester State (Master Gate checks parent user doc)
+      match /semesters/{semesterId} {
+        allow get: if isValidId(userId) && isValidId(semesterId) && (isOwner(userId) || isAdmin());
+        allow list: if false;
+        allow create: if isVerifiedUser()
+          && isValidId(userId)
+          && isValidId(semesterId)
+          && isOwner(userId)
+          && isValidUserSemester(incoming(), userId)
+          && incoming().createdAt == request.time
+          && incoming().updatedAt == request.time
+          && exists(/databases/$(database)/documents/users/$(userId))
+          && get(/databases/$(database)/documents/users/$(userId)).data.uid == request.auth.uid;
+        allow update: if isVerifiedUser()
+          && isValidId(userId)
+          && isValidId(semesterId)
+          && isOwner(userId)
+          && isValidUserSemester(incoming(), userId)
+          && incoming().ownerId == existing().ownerId
+          && incoming().createdAt == existing().createdAt
+          && incoming().updatedAt == request.time
+          && incoming().diff(existing()).affectedKeys().hasOnly([
+            'config', 'courses', 'slots', 'overrides', 'extraClasses',
+            'holidays', 'specialWorkingDays', 'isDemo', 'updatedAt'
+          ])
+          && exists(/databases/$(database)/documents/users/$(userId))
+          && get(/databases/$(database)/documents/users/$(userId)).data.uid == request.auth.uid;
+        allow delete: if isVerifiedUser()
+          && isValidId(userId)
+          && isValidId(semesterId)
+          && isOwner(userId);
+      }
+    }
+
+    // App-wide sponsor banner settings (admin write only; single doc read for banner display)
+    match /appConfig/{configId} {
+      allow get: if isValidId(configId) && configId == 'monetize';
+      allow list: if false;
+      allow create: if isAdmin()
+        && isValidId(configId)
+        && configId == 'monetize'
+        && isValidMonetizeSettings(incoming())
+        && incoming().updatedAt == request.time;
+      allow update: if isAdmin()
+        && isValidId(configId)
+        && configId == 'monetize'
+        && isValidMonetizeSettings(incoming())
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly([
+          'showSponsoredBanner', 'sponsorTitle', 'sponsorCta', 'sponsorUrl',
+          'sponsorTag', 'affiliateEnabled', 'upiHandle', 'proPdfWatermark',
+          'updatedBy', 'updatedAt'
+        ]);
+      allow delete: if false;
+    }
+  }
+}
