@@ -1,7 +1,7 @@
 import {
   mapScannerError,
   parseAcademicCalendarImage,
-} from '../server/scannerService';
+} from './_lib/scannerService.js';
 
 interface ApiReq {
   method?: string;

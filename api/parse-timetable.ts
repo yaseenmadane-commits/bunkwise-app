@@ -1,4 +1,4 @@
-import { mapScannerError, parseTimetableImage } from '../server/scannerService';
+import { mapScannerError, parseTimetableImage } from './_lib/scannerService.js';
 
 interface ApiReq {
   method?: string;

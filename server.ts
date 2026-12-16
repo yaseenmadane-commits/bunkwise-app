@@ -7,7 +7,7 @@ import {
   mapScannerError,
   parseAcademicCalendarImage,
   parseTimetableImage,
-} from './server/scannerService.ts';
+} from './api/_lib/scannerService.ts';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
