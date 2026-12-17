@@ -134,7 +134,7 @@ export const ShareModal: React.FC<ShareModalProps> = ({
           <button
             type="button"
             onClick={handleNativeShare}
-            className="w-full inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-gradient-to-r from-pink-500 via-rose-500 to-amber-500 text-white text-sm font-semibold hover:opacity-95 min-h-[44px]"
+            className="w-full inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-gradient-to-r from-blue-600 via-indigo-500 to-cyan-500 text-white text-sm font-semibold hover:opacity-95 min-h-[44px]"
           >
             <Share2 className="w-4 h-4" />
             <span>Share App With Classmates</span>

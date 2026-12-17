@@ -33,7 +33,7 @@ export const LegalDocsModal: React.FC<LegalDocsModalProps> = ({
       <div className="w-full max-w-2xl max-h-[88vh] flex flex-col rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#131826] shadow-2xl overflow-hidden">
         <div className="flex items-center justify-between px-5 py-4 border-b border-slate-200 dark:border-slate-800">
           <div className="flex items-center gap-2.5">
-            <div className="w-8 h-8 rounded-xl bg-gradient-to-br from-rose-500 via-fuchsia-500 to-amber-400 flex items-center justify-center text-white text-[11px] font-bold">
+            <div className="w-8 h-8 rounded-xl bg-gradient-to-br from-blue-600 via-indigo-500 to-cyan-500 flex items-center justify-center text-white text-[11px] font-bold">
               85%
             </div>
             <div>

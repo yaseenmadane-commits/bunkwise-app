@@ -80,7 +80,7 @@ export const SyncBaselineModal: React.FC<SyncBaselineModalProps> = ({
           </p>
 
           {error && (
-            <p className="text-xs font-medium text-rose-600 dark:text-rose-400 bg-rose-500/10 border border-rose-500/30 rounded-xl px-3 py-2">
+            <p className="text-xs font-medium text-red-600 dark:text-red-400 bg-red-500/10 border border-red-500/30 rounded-xl px-3 py-2">
               {error}
             </p>
           )}
@@ -135,7 +135,7 @@ export const SyncBaselineModal: React.FC<SyncBaselineModalProps> = ({
                   onClearBaseline(course);
                   onClose();
                 }}
-                className="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-medium rounded-xl text-rose-600 dark:text-rose-400 hover:bg-rose-500/10 min-h-[40px]"
+                className="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-medium rounded-xl text-red-600 dark:text-red-400 hover:bg-red-500/10 min-h-[40px]"
               >
                 <RotateCcw className="w-3.5 h-3.5" />
                 <span>Clear Baseline</span>

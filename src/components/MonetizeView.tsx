@@ -288,7 +288,7 @@ export const MonetizeView: React.FC<MonetizeViewProps> = ({
                 {draft.sponsorTitle || 'Sponsored placement text'}
               </span>
             </div>
-            <span className="inline-flex items-center gap-1 px-3.5 py-1 rounded-full bg-gradient-to-r from-pink-500/20 to-rose-400/25 border border-pink-400/35 text-pink-700 dark:text-pink-200 text-xs font-semibold shrink-0">
+            <span className="inline-flex items-center gap-1 px-3.5 py-1 rounded-full bg-gradient-to-r from-blue-500/15 to-cyan-500/20 border border-blue-400/35 text-blue-700 dark:text-sky-200 text-xs font-semibold shrink-0">
               <span>{draft.sponsorCta || 'Try Free'}</span>
               <ExternalLink className="w-3 h-3" />
             </span>

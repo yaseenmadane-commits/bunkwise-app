@@ -250,13 +250,13 @@ export const CoursesView: React.FC<CoursesViewProps> = ({
               displayPercent < targetPercentage + 4;
 
             const pctTextClass = isShort
-              ? 'text-rose-600 dark:text-rose-400'
+              ? 'text-red-600 dark:text-red-400'
               : isBorder
                 ? 'text-amber-600 dark:text-amber-400'
                 : 'text-emerald-600 dark:text-emerald-400';
 
             const barClass = isShort
-              ? 'bg-rose-500'
+              ? 'bg-red-500'
               : isBorder
                 ? 'bg-amber-500'
                 : 'bg-emerald-500';
@@ -358,7 +358,7 @@ export const CoursesView: React.FC<CoursesViewProps> = ({
                     <p
                       className={`text-xs font-semibold ${
                         isShort
-                          ? 'text-rose-600 dark:text-rose-400'
+                          ? 'text-red-600 dark:text-red-400'
                           : isBorder
                             ? 'text-amber-600 dark:text-amber-400'
                             : 'text-emerald-600 dark:text-emerald-400'
@@ -459,7 +459,7 @@ export const CoursesView: React.FC<CoursesViewProps> = ({
                             onDeleteCourse(s.course.id);
                             setConfirmDeleteId(null);
                           }}
-                          className="px-2.5 py-1.5 rounded-lg bg-rose-600 text-white text-xs font-semibold hover:bg-rose-500 min-h-[36px]"
+                          className="px-2.5 py-1.5 rounded-lg bg-red-600 text-white text-xs font-semibold hover:bg-red-500 min-h-[36px]"
                         >
                           Delete
                         </button>
@@ -494,7 +494,7 @@ export const CoursesView: React.FC<CoursesViewProps> = ({
                           type="button"
                           onClick={() => setConfirmDeleteId(s.course.id)}
                           aria-label={`Delete ${s.course.name}`}
-                          className="min-h-[38px] min-w-[38px] flex items-center justify-center rounded-lg text-slate-400 hover:text-rose-500 hover:bg-rose-500/10"
+                          className="min-h-[38px] min-w-[38px] flex items-center justify-center rounded-lg text-slate-400 hover:text-red-500 hover:bg-red-500/10"
                         >
                           <Trash2 className="w-4 h-4" />
                         </button>

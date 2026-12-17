@@ -222,7 +222,7 @@ export const TimetableView: React.FC<TimetableViewProps> = ({
                               type="button"
                               onClick={() => onDeleteSlot(slot.id)}
                               aria-label={`Remove ${course.code} slot`}
-                              className="min-h-[38px] min-w-[38px] flex items-center justify-center rounded-lg text-slate-400 hover:text-rose-500 hover:bg-rose-500/10"
+                              className="min-h-[38px] min-w-[38px] flex items-center justify-center rounded-lg text-slate-400 hover:text-red-500 hover:bg-red-500/10"
                             >
                               <Trash2 className="w-3.5 h-3.5" />
                             </button>

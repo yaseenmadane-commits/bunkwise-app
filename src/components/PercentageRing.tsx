@@ -28,13 +28,13 @@ export const PercentageRing: React.FC<PercentageRingProps> = ({
   const isBorderline = !isShortage && clamped < target + 4;
 
   const strokeColor = isShortage
-    ? 'stroke-rose-400'
+    ? 'stroke-red-500'
     : isBorderline
       ? 'stroke-amber-400'
       : 'stroke-emerald-400';
 
   const textColor = isShortage
-    ? 'text-rose-600 dark:text-slate-100'
+    ? 'text-red-600 dark:text-slate-100'
     : isBorderline
       ? 'text-amber-600 dark:text-slate-100'
       : 'text-emerald-600 dark:text-slate-100';

@@ -355,7 +355,7 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
                   setConfirmReset(false);
                   onClose();
                 }}
-                className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-rose-600 text-white text-xs font-semibold hover:bg-rose-500 min-h-[40px]"
+                className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-red-600 text-white text-xs font-semibold hover:bg-red-500 min-h-[40px]"
               >
                 <span>Confirm Fresh Start</span>
               </button>
@@ -363,7 +363,7 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
               <button
                 type="button"
                 onClick={() => setConfirmReset(true)}
-                className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold text-rose-600 dark:text-rose-400 hover:bg-rose-500/10 min-h-[40px]"
+                className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold text-red-600 dark:text-red-400 hover:bg-red-500/10 min-h-[40px]"
               >
                 <RotateCcw className="w-3.5 h-3.5" />
                 <span>Fresh Start</span>

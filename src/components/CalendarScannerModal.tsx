@@ -345,7 +345,7 @@ export const CalendarScannerModal: React.FC<CalendarScannerModalProps> = ({
 
         <div className="flex-1 overflow-y-auto p-5 space-y-5">
           {error && (
-            <div className="flex flex-col gap-2.5 rounded-xl border border-rose-500/30 bg-rose-500/10 p-3.5 text-sm text-rose-700 dark:text-rose-300">
+            <div className="flex flex-col gap-2.5 rounded-xl border border-red-500/30 bg-red-500/10 p-3.5 text-sm text-red-700 dark:text-red-300">
               <div className="flex items-start gap-2.5">
                 <AlertCircle className="w-4 h-4 shrink-0 mt-0.5" />
                 <span>{error}</span>
@@ -356,7 +356,7 @@ export const CalendarScannerModal: React.FC<CalendarScannerModalProps> = ({
                     href={window.location.origin}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 rounded-lg bg-rose-600 px-3 py-1.5 text-xs font-semibold text-white hover:bg-rose-500"
+                    className="inline-flex items-center gap-1.5 rounded-lg bg-red-600 px-3 py-1.5 text-xs font-semibold text-white hover:bg-red-500"
                   >
                     Open App in Full Browser Tab
                   </a>
@@ -402,7 +402,7 @@ export const CalendarScannerModal: React.FC<CalendarScannerModalProps> = ({
                       <button
                         type="button"
                         onClick={() => setImagePreview(null)}
-                        className="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-medium text-rose-600 dark:text-rose-400 hover:underline min-h-[40px]"
+                        className="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-medium text-red-600 dark:text-red-400 hover:underline min-h-[40px]"
                       >
                         Remove
                       </button>
@@ -612,7 +612,7 @@ export const CalendarScannerModal: React.FC<CalendarScannerModalProps> = ({
                             )
                           }
                           aria-label="Remove holiday"
-                          className="col-span-1 min-h-[36px] flex items-center justify-center rounded-lg text-slate-400 hover:text-rose-500"
+                          className="col-span-1 min-h-[36px] flex items-center justify-center rounded-lg text-slate-400 hover:text-red-500"
                         >
                           <Trash2 className="w-4 h-4" />
                         </button>
@@ -716,7 +716,7 @@ export const CalendarScannerModal: React.FC<CalendarScannerModalProps> = ({
                             )
                           }
                           aria-label="Remove working day"
-                          className="col-span-1 min-h-[36px] flex items-center justify-center rounded-lg text-slate-400 hover:text-rose-500"
+                          className="col-span-1 min-h-[36px] flex items-center justify-center rounded-lg text-slate-400 hover:text-red-500"
                         >
                           <Trash2 className="w-4 h-4" />
                         </button>

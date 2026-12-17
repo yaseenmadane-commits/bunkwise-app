@@ -874,7 +874,7 @@ export default function App() {
           }}
           className="w-full flex items-center gap-3 px-1 text-left"
         >
-          <div className="w-11 h-11 rounded-2xl bg-gradient-to-br from-rose-500 via-fuchsia-500 to-amber-400 flex items-center justify-center text-white font-bold text-xs shadow-lg shadow-rose-500/20 shrink-0">
+          <div className="w-11 h-11 rounded-2xl bg-gradient-to-br from-blue-600 via-indigo-500 to-cyan-500 flex items-center justify-center text-white font-bold text-xs shadow-lg shadow-blue-600/25 shrink-0">
             {state.config.targetPercentage}%
           </div>
           <div className="min-w-0">
@@ -926,7 +926,7 @@ export default function App() {
               <Cloud
                 className={`w-3.5 h-3.5 shrink-0 ${
                   cloudSyncStatus === 'error'
-                    ? 'text-rose-400'
+                    ? 'text-red-400'
                     : cloudSyncStatus === 'syncing'
                       ? 'text-amber-400'
                       : 'text-emerald-400'
@@ -976,7 +976,7 @@ export default function App() {
             setIsShareOpen(true);
             onSelect?.();
           }}
-          className="w-full flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl bg-gradient-to-r from-pink-500 via-rose-500 to-amber-400 text-white text-xs font-semibold hover:opacity-95 shadow-md shadow-pink-500/20 min-h-[40px]"
+          className="w-full flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl bg-gradient-to-r from-blue-600 via-indigo-500 to-cyan-500 text-white text-xs font-semibold hover:opacity-95 shadow-md shadow-blue-600/25 min-h-[40px]"
         >
           <Link2 className="w-3.5 h-3.5" />
           <span>Share With Friends</span>
@@ -1116,7 +1116,7 @@ export default function App() {
             <button
               type="button"
               onClick={() => setIsShareOpen(true)}
-              className="inline-flex items-center gap-1.5 rounded-full bg-gradient-to-r from-pink-500 via-rose-500 to-amber-400 text-white px-3.5 py-1.5 text-xs font-semibold hover:opacity-95 shadow-sm shadow-pink-500/20"
+              className="inline-flex items-center gap-1.5 rounded-full bg-gradient-to-r from-blue-600 via-indigo-500 to-cyan-500 text-white px-3.5 py-1.5 text-xs font-semibold hover:opacity-95 shadow-sm shadow-blue-600/25"
             >
               <Share2 className="w-3.5 h-3.5" />
               <span>Share</span>
@@ -1353,7 +1353,7 @@ export default function App() {
                 onClick={() => setActiveTab(item.id)}
                 className={`flex flex-col items-center justify-center min-h-[44px] transition-colors ${
                   isActive
-                    ? 'text-pink-500 dark:text-sky-400'
+                    ? 'text-blue-600 dark:text-sky-400'
                     : 'text-slate-500 dark:text-slate-400'
                 }`}
               >

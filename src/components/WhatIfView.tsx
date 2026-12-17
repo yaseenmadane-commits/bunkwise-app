@@ -117,7 +117,7 @@ export const WhatIfView: React.FC<WhatIfViewProps> = ({
   if (courseStats.length === 0) {
     return (
       <div className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#131826] p-10 text-center space-y-4">
-        <Wand2 className="w-8 h-8 mx-auto text-fuchsia-500" />
+        <Wand2 className="w-8 h-8 mx-auto text-sky-500" />
         <h2 className="text-lg font-bold text-slate-900 dark:text-white">
           What-If Bunk Simulator
         </h2>
@@ -127,7 +127,7 @@ export const WhatIfView: React.FC<WhatIfViewProps> = ({
         <button
           type="button"
           onClick={onOpenScanner}
-          className="px-5 py-2.5 rounded-xl bg-gradient-to-r from-pink-500 to-rose-500 text-white text-sm font-semibold"
+          className="px-5 py-2.5 rounded-xl bg-gradient-to-r from-blue-600 to-cyan-500 text-white text-sm font-semibold"
         >
           Scan Timetable Photo
         </button>
@@ -184,7 +184,7 @@ export const WhatIfView: React.FC<WhatIfViewProps> = ({
               className={`mt-1 font-mono text-xl font-bold tabular-nums ${
                 totalSimStats.belowCount === 0
                   ? 'text-emerald-600 dark:text-emerald-400'
-                  : 'text-rose-500 dark:text-rose-400'
+                  : 'text-red-500 dark:text-red-400'
               }`}
             >
               {totalSimStats.safeCount}/{totalSimStats.totalCourses}
@@ -198,7 +198,7 @@ export const WhatIfView: React.FC<WhatIfViewProps> = ({
               className={`mt-1 font-mono text-xl font-bold tabular-nums ${
                 totalSimStats.belowCount === 0
                   ? 'text-emerald-600 dark:text-emerald-400'
-                  : 'text-rose-500 dark:text-rose-400'
+                  : 'text-red-500 dark:text-red-400'
               }`}
             >
               {totalSimStats.belowCount}
@@ -212,7 +212,7 @@ export const WhatIfView: React.FC<WhatIfViewProps> = ({
               className={`mt-1 font-mono text-xl font-bold tabular-nums ${
                 totalSimStats.lowestSubject &&
                 totalSimStats.lowestSubject.percent < state.config.targetPercentage
-                  ? 'text-rose-500 dark:text-rose-400'
+                  ? 'text-red-500 dark:text-red-400'
                   : 'text-emerald-600 dark:text-emerald-400'
               }`}
             >
@@ -272,7 +272,7 @@ export const WhatIfView: React.FC<WhatIfViewProps> = ({
               <div
                 className={`rounded-xl border px-3 py-2 text-xs font-semibold ${
                   isShort
-                    ? 'bg-rose-500/15 border-rose-500/30 text-rose-700 dark:text-rose-200'
+                    ? 'bg-red-500/15 border-red-500/30 text-red-700 dark:text-red-200'
                     : 'bg-emerald-500/15 border-emerald-500/30 text-emerald-700 dark:text-emerald-200'
                 }`}
               >
@@ -294,7 +294,7 @@ export const WhatIfView: React.FC<WhatIfViewProps> = ({
                     >
                       <Minus className="w-3.5 h-3.5" />
                     </button>
-                    <span className="px-2 text-xs font-mono font-semibold text-rose-600 dark:text-rose-400">
+                    <span className="px-2 text-xs font-mono font-semibold text-red-600 dark:text-red-400">
                       Bunk +{sim.skip}
                     </span>
                     <button

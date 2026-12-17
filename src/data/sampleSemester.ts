@@ -21,7 +21,7 @@ export const COURSE_PALETTE = [
   '#6366F1', // Indigo
   '#10B981', // Emerald
   '#F59E0B', // Amber
-  '#EC4899', // Pink
+  '#0EA5E9', // Sky Blue
   '#06B6D4', // Cyan
   '#8B5CF6', // Violet
   '#F97316', // Orange
@@ -104,7 +104,7 @@ export function createSampleEngineeringState(): AppState {
       code: 'CS302',
       name: 'Operating Systems',
       type: 'Lecture' as const,
-      color: '#F43F5E',
+      color: '#EF4444',
       room: 'LH-204',
       instructor: 'Dr. Nair',
       weightPerClass: 1,
@@ -126,7 +126,7 @@ export function createSampleEngineeringState(): AppState {
       code: 'CS304',
       name: 'Design & Analysis of Algos',
       type: 'Lecture' as const,
-      color: '#F43F5E',
+      color: '#EF4444',
       room: 'LH-301',
       instructor: 'Dr. Rao',
       weightPerClass: 1,

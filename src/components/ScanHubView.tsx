@@ -28,7 +28,7 @@ export const ScanHubView: React.FC<ScanHubViewProps> = ({
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
         <div className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#131826] p-6 flex flex-col justify-between gap-5">
           <div className="space-y-3">
-            <div className="w-12 h-12 rounded-2xl bg-gradient-to-br from-pink-500 to-rose-500 text-white flex items-center justify-center shadow-lg shadow-pink-500/20">
+            <div className="w-12 h-12 rounded-2xl bg-gradient-to-br from-blue-600 to-cyan-500 text-white flex items-center justify-center shadow-lg shadow-blue-600/25">
               <Camera className="w-6 h-6" />
             </div>
             <div>
@@ -47,7 +47,7 @@ export const ScanHubView: React.FC<ScanHubViewProps> = ({
           <button
             type="button"
             onClick={onOpenTimetableScanner}
-            className="w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-gradient-to-r from-pink-500 via-rose-500 to-amber-500 text-white text-sm font-semibold hover:opacity-95 min-h-[44px]"
+            className="w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-gradient-to-r from-blue-600 via-indigo-500 to-cyan-500 text-white text-sm font-semibold hover:opacity-95 min-h-[44px]"
           >
             <Camera className="w-4 h-4" />
             <span>Upload Timetable Photo</span>

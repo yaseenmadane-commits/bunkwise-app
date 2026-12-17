@@ -52,7 +52,7 @@ const TrendTooltip: React.FC<CustomTooltipProps> = ({
         <span
           className={`font-mono text-sm font-bold tabular-nums ${
             isBelow
-              ? 'text-rose-600 dark:text-rose-400'
+              ? 'text-red-600 dark:text-red-400'
               : 'text-emerald-600 dark:text-emerald-400'
           }`}
         >
@@ -73,7 +73,7 @@ const TrendTooltip: React.FC<CustomTooltipProps> = ({
           <span
             className={`font-mono font-semibold tabular-nums ${
               isDrop
-                ? 'text-rose-600 dark:text-rose-400'
+                ? 'text-red-600 dark:text-red-400'
                 : 'text-emerald-600 dark:text-emerald-400'
             }`}
           >
@@ -83,7 +83,7 @@ const TrendTooltip: React.FC<CustomTooltipProps> = ({
         </div>
       )}
       {pt.absent > 0 && (
-        <div className="text-[11px] font-medium text-rose-600 dark:text-rose-400">
+        <div className="text-[11px] font-medium text-red-600 dark:text-red-400">
           {pt.absent} class{pt.absent === 1 ? '' : 'es'} marked absent
         </div>
       )}
@@ -271,7 +271,7 @@ export const AttendanceTrendsSection: React.FC<AttendanceTrendsSectionProps> = (
                 {insights.latest.cumulativePercent >= target ? (
                   <TrendingUp className="w-4 h-4 text-emerald-500 shrink-0" />
                 ) : (
-                  <TrendingDown className="w-4 h-4 text-rose-500 shrink-0" />
+                  <TrendingDown className="w-4 h-4 text-red-500 shrink-0" />
                 )}
                 <div>
                   <span className="text-slate-500 dark:text-slate-400">
@@ -288,7 +288,7 @@ export const AttendanceTrendsSection: React.FC<AttendanceTrendsSectionProps> = (
                   Sharpest Drop:{' '}
                 </span>
                 {insights.sharpestDrop ? (
-                  <span className="font-mono font-semibold tabular-nums text-rose-600 dark:text-rose-400">
+                  <span className="font-mono font-semibold tabular-nums text-red-600 dark:text-red-400">
                     {insights.sharpestDrop.deltaFromPrev.toFixed(1)}% on{' '}
                     {insights.sharpestDrop.label}
                   </span>
@@ -308,7 +308,7 @@ export const AttendanceTrendsSection: React.FC<AttendanceTrendsSectionProps> = (
                   {insights.lowestPoint.label})
                 </span>
                 {insights.belowTargetPeriods > 0 && (
-                  <span className="text-rose-600 dark:text-rose-400 ml-1">
+                  <span className="text-red-600 dark:text-red-400 ml-1">
                     · {insights.belowTargetPeriods} under {target}%
                   </span>
                 )}

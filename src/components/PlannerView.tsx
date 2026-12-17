@@ -340,7 +340,7 @@ export const PlannerView: React.FC<PlannerViewProps> = ({
                   : `${pct}%`;
                 toneClass =
                   absents > 0
-                    ? 'border-rose-500/30 bg-rose-500/10 text-rose-700 dark:text-rose-300'
+                    ? 'border-red-500/30 bg-red-500/10 text-red-700 dark:text-red-300'
                     : 'border-emerald-500/30 bg-emerald-500/10 text-emerald-700 dark:text-emerald-300';
               } else if (specialWorkingDay) {
                 dayPercentLabel = `${DAY_NAMES[specialWorkingDay.followsDayOfWeek]} TT`;
@@ -391,7 +391,7 @@ export const PlannerView: React.FC<PlannerViewProps> = ({
               <span>100% Present</span>
             </span>
             <span className="inline-flex items-center gap-1.5">
-              <span className="w-2.5 h-2.5 rounded-sm bg-rose-500/60" />
+              <span className="w-2.5 h-2.5 rounded-sm bg-red-500/60" />
               <span>Has Absent</span>
             </span>
             <span className="inline-flex items-center gap-1.5">
@@ -667,7 +667,7 @@ export const PlannerView: React.FC<PlannerViewProps> = ({
                           type="button"
                           onClick={() => onRemoveHoliday(h.id)}
                           aria-label={`Remove ${h.title}`}
-                          className="min-h-[38px] min-w-[38px] flex items-center justify-center rounded-lg text-slate-400 hover:text-rose-500"
+                          className="min-h-[38px] min-w-[38px] flex items-center justify-center rounded-lg text-slate-400 hover:text-red-500"
                         >
                           <Trash2 className="w-3.5 h-3.5" />
                         </button>
@@ -739,7 +739,7 @@ export const PlannerView: React.FC<PlannerViewProps> = ({
                           type="button"
                           onClick={() => onRemoveSpecialWorkingDay(sp.id)}
                           aria-label={`Remove ${sp.title}`}
-                          className="min-h-[38px] min-w-[38px] flex items-center justify-center rounded-lg text-slate-400 hover:text-rose-500"
+                          className="min-h-[38px] min-w-[38px] flex items-center justify-center rounded-lg text-slate-400 hover:text-red-500"
                         >
                           <Trash2 className="w-3.5 h-3.5" />
                         </button>
@@ -814,7 +814,7 @@ export const PlannerView: React.FC<PlannerViewProps> = ({
                     <button
                       type="button"
                       onClick={() => onRemoveExtra(ex.id)}
-                      className="text-xs font-medium text-rose-600 dark:text-rose-400 hover:underline shrink-0"
+                      className="text-xs font-medium text-red-600 dark:text-red-400 hover:underline shrink-0"
                     >
                       Remove
                     </button>
@@ -869,7 +869,7 @@ export const PlannerView: React.FC<PlannerViewProps> = ({
                     onResetState();
                     setConfirmReset(false);
                   }}
-                  className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-rose-600 text-white text-xs font-semibold hover:bg-rose-500 min-h-[42px]"
+                  className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-red-600 text-white text-xs font-semibold hover:bg-red-500 min-h-[42px]"
                 >
                   <span>Confirm Clear All</span>
                 </button>
@@ -885,7 +885,7 @@ export const PlannerView: React.FC<PlannerViewProps> = ({
               <button
                 type="button"
                 onClick={() => setConfirmReset(true)}
-                className="inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-semibold text-rose-600 dark:text-rose-400 hover:bg-rose-500/10 min-h-[42px]"
+                className="inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-semibold text-red-600 dark:text-red-400 hover:bg-red-500/10 min-h-[42px]"
               >
                 <RotateCcw className="w-4 h-4" />
                 <span>Start Fresh</span>
